@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a2d">
+<meta name="description" content="Tomas – trygghetscoach. Kurser och program för tryggare arbetsplatser och skolor.">
+<title>Tomas – Trygghetscoach | Trygghet på riktigt</title>
+<style>
+:root{--navy:#071a2d;--blue:#123c61;--blue2:#1d5b89;--yellow:#ffd329;--paper:#f3f1e9;--ink:#101820;--red:#a51f2b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;border-bottom:7px solid var(--yellow);position:sticky;top:0;z-index:10;box-shadow:0 6px 24px #0004}
+.topline{padding:7px 5vw;background:#04101d;color:#b9c9d6;font-size:10px;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between}
+.nav{max-width:1200px;margin:auto;padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:1000;letter-spacing:-1px;font-size:22px;text-transform:uppercase;line-height:1}.brand small{display:block;color:var(--yellow);font-size:10px;letter-spacing:3px;margin-top:6px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:white;text-decoration:none;padding:10px 12px;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;border:1px solid transparent}nav a:hover,nav a.active{border-color:var(--yellow);color:var(--yellow)}
+main{max-width:1200px;margin:auto;padding:30px 5vw 80px}
+.page{display:none}.page.active{display:block}
+.hero{background:var(--navy);color:white;display:grid;grid-template-columns:1.05fr .95fr;min-height:530px;position:relative;overflow:hidden;border:1px solid #142b40}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 22px,#ffffff08 22px 24px)}
+.hero-copy{padding:clamp(28px,5vw,68px);position:relative;z-index:1;align-self:center}
+.kicker,.stamp{font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--yellow)}
+h1{font-size:clamp(48px,7vw,92px);line-height:.88;letter-spacing:-5px;text-transform:uppercase;margin:22px 0}
+h1 span{color:var(--yellow);display:block}
+.lead{font-size:19px;line-height:1.5;max-width:470px;color:#d7e1e9}
+.cta{display:inline-block;background:var(--yellow);color:var(--navy);padding:15px 20px;margin-top:22px;font-size:12px;font-weight:1000;letter-spacing:1px;text-transform:uppercase;text-decoration:none;box-shadow:5px 5px 0 #fff}
+.hero-photo{position:relative;min-height:420px;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:contrast(1.05) saturate(.8)}
+.photo-tag{position:absolute;bottom:22px;left:20px;background:var(--yellow);color:var(--navy);padding:10px 14px;font-weight:1000;text-transform:uppercase;font-size:11px;transform:rotate(-2deg)}
+.ticker{margin:25px 0;background:var(--yellow);color:var(--navy);padding:13px 18px;font-size:13px;font-weight:1000;letter-spacing:1px;text-transform:uppercase;overflow:hidden}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:55px 0 22px;border-bottom:3px solid var(--navy);padding-bottom:12px}
+h2{font-size:clamp(30px,4vw,48px);line-height:.95;text-transform:uppercase;letter-spacing:-2px;margin:0}
+.section-head p{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:900;margin:0;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid #c9c7bd;box-shadow:5px 5px 0 #d9d5c9;position:relative}
+.card img{width:100%;height:220px;object-fit:cover;object-position:center 25%;display:block;filter:saturate(.75)}
+.card-body{padding:22px}.card h3{margin:0 0 10px;font-size:23px;text-transform:uppercase;letter-spacing:-.7px}.card p{line-height:1.55;color:#4b5359;font-size:14px}.card a{color:var(--blue2);font-weight:900;text-transform:uppercase;font-size:11px;letter-spacing:1px;text-decoration:none}
+.number{position:absolute;top:12px;left:12px;background:var(--yellow);padding:7px 10px;font-size:11px;font-weight:1000}
+.quote{margin:50px 0;background:var(--blue);color:white;padding:clamp(28px,5vw,60px);font-size:clamp(25px,4vw,44px);font-weight:1000;text-transform:uppercase;line-height:1.08;position:relative}
+.quote:after{content:"GODKÄND";position:absolute;right:25px;bottom:20px;border:3px solid var(--yellow);color:var(--yellow);padding:8px 12px;font-size:12px;letter-spacing:3px;transform:rotate(-8deg)}
+.profile{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center;margin-top:30px}
+.profile img{width:100%;max-height:540px;object-fit:cover;object-position:center 20%;border:10px solid white;box-shadow:8px 8px 0 var(--yellow)}
+.panel{background:white;padding:30px;border-left:7px solid var(--yellow);box-shadow:5px 5px 0 #d9d5c9}
+.panel h3{font-size:27px;text-transform:uppercase;margin:0 0 12px}.panel p{line-height:1.65}
+.course-hero{background:var(--navy);color:white;padding:clamp(28px,5vw,60px);margin-bottom:24px}
+.course-hero h1{font-size:clamp(42px,6vw,72px);max-width:800px}
+.course-layout{display:grid;grid-template-columns:1fr 320px;gap:25px}
+.course-photo{width:100%;height:320px;object-fit:cover;object-position:center 20%;margin-bottom:20px}
+ul.check{list-style:none;padding:0}ul.check li{padding:10px 0;border-bottom:1px solid #ddd}ul.check li:before{content:"■";color:var(--blue2);margin-right:12px}
+.badge{display:inline-block;background:var(--yellow);color:var(--navy);padding:7px 10px;font-size:10px;font-weight:1000;letter-spacing:1px;text-transform:uppercase}
+footer{background:var(--navy);color:#c6d3dc;border-top:8px solid var(--yellow);padding:35px 5vw;text-align:center;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+@media(max-width:800px){.nav{align-items:flex-start;flex-direction:column}nav{gap:2px}nav a{padding:8px 9px}.hero,.profile,.course-layout{grid-template-columns:1fr}.hero-photo{min-height:390px;grid-row:1}.grid{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero-copy{padding:30px 24px}h1{letter-spacing:-3px}.hero-photo{min-height:350px}.topline{font-size:8px}}
+</style>
+</head>
+<body>
+<header><div class="topline"><span>Trygghet • Respekt • Handlingskraft</span><span>Enhet för förebyggande insatser / T-01</span></div>
+<div class="nav"><div class="brand">TOMAS <small>TRYGGHETSCOACH</small></div><nav>
+<a href="#hem" data-page="hem" class="active">Startsida</a><a href="#kurser" data-page="kurser">Kurser & program</a><a href="#skola" data-page="skola">Skola</a><a href="#arbetsplats" data-page="arbetsplats">Arbetsplats</a><a href="#om" data-page="om">Om Tomas</a><a href="#kontakt" data-page="kontakt">Kontakt</a>
+</nav></div></header>
+<main>
+<section class="page active" id="hem">
+<div class="hero"><div class="hero-copy"><div class="kicker">Trygghet börjar med Tomas</div><h1>Tomas <span>Trygghetscoach</span></h1><p class="lead">För att göra din arbetsplats eller skola tryggare. När läget blir stökigt behövs någon som kliver fram. Någon med pondus. Någon med muskler. Någon som heter Tomas.</p><a class="cta" href="#kurser" data-page="kurser">Se våra insatser →</a></div>
+<div class="hero-photo"><img src="assets/tomas-1.jpg" alt="Tomas, trygghetscoach"><div class="photo-tag">Insatsledare: Tomas</div></div></div>
+<div class="ticker">● Stök och bekymmer? Det fixar Tomas med sina muskler. ● Stök och bekymmer? Det fixar Tomas med sina muskler. ●</div>
+<div class="section-head"><h2>Välj din insats</h2><p>Operativ trygghet / katalog 2026</p></div>
+<div class="grid">
+<article class="card"><span class="number">01 / SKOLA</span><img src="assets/tomas-2.jpg" alt="Tomas redo för insats"><div class="card-body"><h3>Skoltrygghet 360°</h3><p>En tryggare skoldag med tydliga ramar, lugnare korridorer och en vuxen som menar allvar.</p><a href="#skola" data-page="skola">Läs mer →</a></div></article>
+<article class="card"><span class="number">02 / JOBB</span><img src="assets/tomas-1.jpg" alt="Tomas i tjänst"><div class="card-body"><h3>Arbetsplats i balans</h3><p>Förebygg konflikter, skapa ordning och få arbetsgruppen att dra åt samma håll.</p><a href="#arbetsplats" data-page="arbetsplats">Läs mer →</a></div></article>
+<article class="card"><span class="number">03 / AKUT</span><img src="assets/tomas-2.jpg" alt="Tomas med handlingskraft"><div class="card-body"><h3>Stök? Inte länge till.</h3><p>Praktiska verktyg för att hantera besvärliga situationer innan de blir ännu besvärligare.</p><a href="#kurser" data-page="kurser">Se program →</a></div></article>
+</div>
+<div class="quote">”Stök och bekymmer? Det fixar Tomas med sina muskler.”</div>
+<div class="profile"><img src="assets/tomas-2.jpg" alt="Trygghetscoachen Tomas"><div class="panel"><span class="badge">Personlig trygghetsgaranti*</span><h3>En tryggare vardag. En Tomas i närheten.</h3><p>Tomas kombinerar lugn, tydlighet och en närvaro som märks. Hans uppdrag är enkelt: att hjälpa skolor och arbetsplatser att förebygga stök, skapa struktur och känna sig tryggare.</p><p><small>*Garantin gäller känslan av trygghet. Inga faktiska ingripanden, brottsbekämpning eller superkrafter utlovas.</small></p></div></div>
+</section>
+<section class="page" id="kurser"><div class="course-hero"><div class="kicker">Utbildningskatalog / 2026</div><h1>Kurser & program</h1><p class="lead">Kunskap, struktur och Tomas-närvaro. Välj den insats som passar er verksamhet.</p></div>
+<div class="grid">
+<article class="card"><img src="assets/tomas-1.jpg" alt="Tomas"><div class="card-body"><span class="badge">Halvdag / heldag</span><h3>Stökhantering grund</h3><p>För dig som vill behålla lugnet när andra tappar det. Träna på bemötande, gränssättning och att läsa av situationer.</p><a href="#kontakt" data-page="kontakt">Begär offert →</a></div></article>
+<article class="card"><img src="assets/tomas-2.jpg" alt="Tomas"><div class="card-body"><span class="badge">4 veckor</span><h3>Trygghetslyftet</h3><p>Ett program för arbetsplatser som vill gå från ”vi borde göra något” till tydliga rutiner och gemensamt ansvar.</p><a href="#kontakt" data-page="kontakt">Begär offert →</a></div></article>
+<article class="card"><img src="assets/tomas-1.jpg" alt="Tomas"><div class="card-body"><span class="badge">På plats</span><h3>Korridorspatrullen</h3><p>En genomgång av skolans riskmiljöer, rutiner och vuxennärvaro. Tomas inspekterar. Alla skärper sig.</p><a href="#kontakt" data-page="kontakt">Begär offert →</a></div></article>
+</div><div class="quote">Tydlighet är omtanke. Och ibland behöver omtanken ha en viss axelbredd.</div></section>
+<section class="page" id="skola"><div class="course-hero"><div class="kicker">Insatsområde 01 / utbildning</div><h1>Tryggare skola. Starkare vuxennärvaro.</h1><p class="lead">Tomas hjälper skolor att skapa lugnare miljöer med förebyggande arbete, tydliga rutiner och trygg kommunikation.</p></div><div class="course-layout"><div><img class="course-photo" src="assets/tomas-2.jpg" alt="Tomas"><div class="panel"><h3>Skoltrygghet 360°</h3><p>Ett skräddarsytt upplägg för skolledning och personal. Vi går igenom var otryggheten uppstår, hur vuxna agerar och hur skolan kan skapa gemensamma förhållningssätt.</p><ul class="check"><li>Trygghetsvandring med Tomas</li><li>Workshop om bemötande och gränssättning</li><li>Rutiner för stökiga situationer</li><li>Uppföljning med åtgärdsplan</li></ul></div></div><aside class="panel"><span class="badge">Populär insats</span><h3>Tomas rekommenderar</h3><p>En halvdag på plats följt av en konkret åtgärdsplan.</p><p><b>Målgrupp:</b> Skolledning, elevhälsa och personal.</p><a class="cta" href="#kontakt" data-page="kontakt">Boka Tomas →</a></aside></div></section>
+<section class="page" id="arbetsplats"><div class="course-hero"><div class="kicker">Insatsområde 02 / näringsliv</div><h1>Ordning på jobbet.</h1><p class="lead">En trygg arbetsplats är ingen slump. Den byggs med tydlighet, förberedelse och ett gemensamt sätt att agera.</p></div><div class="course-layout"><div><img class="course-photo" src="assets/tomas-1.jpg" alt="Tomas"><div class="panel"><h3>Arbetsplats i balans</h3><p>Tomas hjälper er att identifiera risker, stärka bemötandet och skapa rutiner som fungerar i vardagen – även när det hettar till.</p><ul class="check"><li>Risk- och trygghetsgenomgång</li><li>Konfliktförebyggande kommunikation</li><li>Handlingsplan vid hotfulla situationer</li><li>Uppföljning och förbättringsförslag</li></ul></div></div><aside class="panel"><span class="badge">För företag & organisationer</span><h3>Trygghet är en investering</h3><p>Ge medarbetarna verktyg, struktur och en tydlig plan.</p><p><b>Målgrupp:</b> Chefer, team och skyddsorganisation.</p><a class="cta" href="#kontakt" data-page="kontakt">Boka Tomas →</a></aside></div></section>
+<section class="page" id="om"><div class="course-hero"><div class="kicker">Personakt / T-01</div><h1>Mannen. Myten. Tryggheten.</h1><p class="lead">Möt Tomas – trygghetscoach med pondus, närvaro och en tydlig uppdragsbeskrivning.</p></div><div class="profile"><img src="assets/tomas-1.jpg" alt="Tomas porträtt"><div class="panel"><span class="badge">Säkerhetsexpert / Trygghetscoach</span><h3>Tomas</h3><p>Tomas tror på förebyggande arbete, tydliga gränser och att trygghet skapas tillsammans. Han kommer inte med tomma ord – han kommer med en plan.</p><p>Hans filosofi är enkel: se problemet, skapa struktur och agera med lugn och tydlighet.</p><p><b>Specialkompetens:</b> Att se bestämd ut på bild. Att få folk att lyssna. Att vara den tryggaste personen i rummet.</p></div></div></section>
+<section class="page" id="kontakt"><div class="course-hero"><div class="kicker">Öppen för uppdrag / jourkänsla</div><h1>Behöver ni Tomas?</h1><p class="lead">Berätta var det stökar – så återkommer trygghetscoachen med ett förslag på insats.</p></div><div class="profile"><img src="assets/tomas-2.jpg" alt="Tomas"><div class="panel"><h3>Begär en trygghetsgenomgång</h3><p>Fyll i en fiktiv intresseanmälan eller kontakta Tomas direkt via de kontaktuppgifter ni lägger till här.</p><p><b>Telefon:</b> [Lägg till nummer]</p><p><b>E-post:</b> [Lägg till e-postadress]</p><p><b>Verksamhetsområde:</b> Skolor, arbetsplatser och andra miljöer där tryggheten kan behöva förstärkning.</p><span class="badge">Tomas är redo. Är ni?</span></div></div></section>
+</main><footer>TRYGGHET • RESPEKT • HANDLINGSKRAFT — TOMAS TRYGGHETSCOACH — T-01</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('[data-page]')];
+function showPage(name){const target=document.getElementById(name)||document.getElementById('hem');pages.forEach(p=>p.classList.toggle('active',p===target));links.forEach(a=>a.classList.toggle('active',a.dataset.page===target.id));window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(a){e.preventDefault();const n=a.dataset.page;history.pushState({page:n},'', '#'+n);showPage(n);}});
+window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'hem'));
+if(location.hash)showPage(location.hash.slice(1));
+</script></body></html>
